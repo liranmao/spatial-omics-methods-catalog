@@ -552,7 +552,7 @@
         const cx = labelW + yi * cellW + cellW / 2 + (col - (n - 1) / 2) * gap;
         const cy = y + labelH + (h - labelH) / 2 + (row - (stack - 1) / 2) * gap;
         pts.push(`<circle class="tl-pt p-${C.paradigmClass[m.paradigm] || "x"}${m.source === "added" ? " tl-added" : ""}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" tabindex="0" role="button"
-          data-id="${esc(m.id)}" data-yi="${yi}" style="--yi:${yi}" aria-label="${esc(m.method)}, ${m.year}, ${esc(m.paradigm)}${m.source === "added" ? ", added after the review" : ""}. Open in catalog."></circle>`);
+          data-id="${esc(m.id)}" aria-label="${esc(m.method)}, ${m.year}, ${esc(m.paradigm)}${m.source === "added" ? ", added after the review" : ""}. Open in catalog."></circle>`);
       }));
       y += h;
     });
@@ -582,7 +582,4 @@
 
   new ResizeObserver(() => drawTimeline()).observe(tl);
   drawTimeline();
-  new IntersectionObserver((es, ob) => {
-    if (es[0].isIntersecting) { $("timeline").classList.add("tl-in"); ob.disconnect(); }
-  }, { threshold: .25 }).observe($("timeline"));
 })();
